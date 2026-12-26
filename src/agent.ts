@@ -65,7 +65,8 @@ function parse(t) {
   if (budget) rules.budget = Number(budget[1] || budget[2]);
   const minutes = t.match(/(\d+)\s*min/);
   if (minutes) rules.max_eta_minutes = Number(minutes[1]);
-  if (/spicy|teekha|teekhi/.test(t)) rules.min_spice = 3;
+  if (/not spicy|no spice|mild\b|spicy nahi/.test(t)) rules.max_spice = 1;
+  else if (/spicy|teekha|teekhi/.test(t)) rules.min_spice = 3;
   if (/jain/.test(t)) rules.diet = "jain";
   else if (/\bveg(?:etarian)?\b/.test(t) && !/non.?veg/.test(t))
     rules.diet = "veg";
@@ -98,6 +99,17 @@ function parse(t) {
         "s?[- ](?:free|allergy|nahi)",
     ).test(t.replaceAll("tree nut", "tree_nut")),
   );
+  const avoid = t
+    .replaceAll("tree nut", "tree_nut")
+    .replace(/\bmilk\b/g, "dairy");
+  for (const match of avoid.matchAll(
+    /\b(?:no|avoid|without|allergic to|exclude)\s+((?:(?:peanuts?|soy|dairy|eggs?|shellfish|tree_nuts?|gluten)\b(?:\s*(?:,|&|and|or)\s*)?)+)/g,
+  )) {
+    for (const w of match[1].match(
+      /peanuts?|soy|dairy|eggs?|shellfish|tree_nuts?|gluten/g,
+    ) || [])
+      rules.allergens.push(w.replace(/s$/, ""));
+  }
   return rules;
 }
 export async function chat(uid, auth, url, text, emit) {
@@ -175,7 +187,11 @@ export async function chat(uid, auth, url, text, emit) {
         ],
       };
     const { diet, allergens, budget, ...q } = rules;
-    if (diet || allergens.length || budget)
+    const browsing =
+      /\b(show|find|suggest|recommendations|options|browse)\b/.test(t);
+    if (browsing) {
+      Object.assign(q, { diet, exclude_allergens: allergens, budget });
+    } else if (diet || allergens.length || budget)
       cart = await call("restrict_cart", { diet, allergens, budget });
     const line = cart.items.at(-1);
     if (/make it|do kar do|less spicy|milder|swap|remove/.test(t)) {
@@ -189,6 +205,7 @@ export async function chat(uid, auth, url, text, emit) {
       else if (/less spicy|milder|swap/.test(t)) {
         let candidates = await call("search_restaurants", {
           query: q.query,
+          restaurant_id: line.restaurant_id,
           max_spice: line.spice - 1,
           quantity: line.quantity,
         });
@@ -230,7 +247,7 @@ export async function chat(uid, auth, url, text, emit) {
       );
     }
     const d = result.results[0];
-    if (/show|find|suggest|recommendations|options/.test(t))
+    if (browsing)
       return result.results
         .slice(0, 3)
         .map((d) => d.name + " · ₹" + d.price + " · " + d.eta + " min")

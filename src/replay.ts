@@ -8,7 +8,11 @@ export function capture(uid, q, result) {
   const key = "history:" + uid;
   const entry = { key: id(), q, profile, count: result.count };
   save(key, [entry, ...(read(key) || [])].slice(0, 10));
-  return { key: entry.key, budget: profile.budget, count: entry.count };
+  return {
+    key: entry.key,
+    budget: Math.min(q.budget ?? Infinity, profile.budget),
+    count: entry.count,
+  };
 }
 export function replay(uid, input) {
   const { key, budget } = z
@@ -19,7 +23,10 @@ export function replay(uid, input) {
     .parse(input);
   const entry = (read("history:" + uid) || []).find((x) => x.key === key);
   check(entry, "Search expired or unavailable");
-  const results = search({ ...entry.profile, budget }, entry.q).results;
+  const results = search(
+    { ...entry.profile, budget },
+    { ...entry.q, budget },
+  ).results;
   return {
     count: results.length,
     dish: results[0]?.name,

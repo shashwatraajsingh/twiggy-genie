@@ -61,6 +61,7 @@ export function price(lines, p) {
     minutes = Math.max(minutes, eta(d, p));
     return {
       ...l,
+      restaurant_id: d.restaurant_id,
       name: d.name,
       price: d.price,
       spice: d.spice_level,
