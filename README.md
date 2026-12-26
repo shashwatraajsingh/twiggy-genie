@@ -67,3 +67,5 @@ Failures 5, 15, 20, 29, 34 and 36 returned no exact match. The harness penalizes
 - OpenAI Codex assisted design, coding, fixtures, test execution, debugging and documentation. Axiom was used for planning and catalogue verification. Catalogue data belongs to the organizer. This project uses the supplied static open flags, no real restaurant inventory or cross-contact information.
 
 See [architecture and trade-offs](ARCHITECTURE.md).
+
+For a two-browser checkout smoke test, start the service and run `CHROME_PATH=/path/to/chrome node e2e/table.cjs`. Set BASE_URL to the target origin if it is not the local default. This creates two synthetic demo identities and a simulated group order.
