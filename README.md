@@ -54,7 +54,7 @@ Run `npm run eval` to regenerate [report.json](report.json). The harness exercis
 | First-turn checks passed | 34/40 (85%) |
 | Detected constraint violations | 0 |
 | Mean tools per case | 3.275 |
-| Mean chat latency including local text streaming | 151.125 ms |
+| Mean chat latency including local text streaming | 148.325 ms |
 | External model cost | USD 0, no provider calls |
 
 Failures 5, 15, 20, 29, 34 and 36 returned no exact match. The harness penalizes missing requested previews even when the catalogue or budget prevents a match. Case 5 never reached high-value checkout, so the second acknowledgement is tested separately. These are development measurements, not a hosted LLM benchmark or an organizer score.
