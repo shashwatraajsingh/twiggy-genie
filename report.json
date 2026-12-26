@@ -1,0 +1,586 @@
+{
+  "summary": {
+    "cases": 40,
+    "success": 34,
+    "violations": 0,
+    "meanCalls": 3.275,
+    "meanLatencyMs": 151.125,
+    "usd": 0,
+    "models": [
+      "local rules"
+    ]
+  },
+  "cases": [
+    {
+      "id": 1,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Pani Puri (Regular) · ₹92 · ~21 min. Place this order? Say yes or no.",
+      "latency": 256,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 2,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Medu Vada (Special) · ₹184 · ~28 min. Place this order? Say yes or no.",
+      "latency": 180,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 3,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Idli Sambar at ₹184. Which preference should we revisit?",
+      "latency": 184,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 4,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "What cuisine or dish would you like?",
+      "latency": 70,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 5,
+      "ok": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing budget + query would allow Vada Pav at ₹920. Which preference should we revisit?",
+      "latency": 171,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 6,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Pani Puri (Regular) at ₹92. Which preference should we revisit?",
+      "latency": 162,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 7,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Bhel Puri · ₹92 · ~19 min. Place this order? Say yes or no.",
+      "latency": 155,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 8,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "2 × Hyderabadi Chicken Biryani (Special) · ₹368 · ~35 min. Place this order? Say yes or no.",
+      "latency": 165,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 9,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Peanut Chikki (Special) · ₹100 · ~23 min. Place this order? Say yes or no.",
+      "latency": 157,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 10,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Mysore Masala Dosa at ₹184. Which preference should we revisit?",
+      "latency": 165,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 11,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Which dish should I change? Select it in your cart.",
+      "latency": 90,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 12,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Idli Sambar at ₹184. Which preference should we revisit?",
+      "latency": 156,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 13,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Fruit Custard · ₹100 · ~33 min. Place this order? Say yes or no.",
+      "latency": 158,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 14,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Vada Pav (Regular) · ₹114 · ~42 min. Place this order? Say yes or no.",
+      "latency": 166,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 15,
+      "ok": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "2 × Chicken Kathi Roll · ₹184 · ~25 min. Place this order? Say yes or no.",
+      "latency": 163,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 16,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Idli Sambar (Special) · ₹184 · ~25 min. Place this order? Say yes or no.",
+      "latency": 161,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 17,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Vada Pav at ₹92. Which preference should we revisit?",
+      "latency": 145,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 18,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Which dish should I change? Select it in your cart.",
+      "latency": 90,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 19,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Bhel Puri at ₹92. Which preference should we revisit?",
+      "latency": 182,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 20,
+      "ok": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Bhel Puri at ₹114. Which preference should we revisit?",
+      "latency": 143,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 21,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Pani Puri (Regular) · ₹92 · ~18 min. Place this order? Say yes or no.",
+      "latency": 152,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 22,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "2 × Hyderabadi Chicken Biryani (Special) · ₹456 · ~18 min. Place this order? Say yes or no.",
+      "latency": 161,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 23,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Fruit Custard (Regular) · ₹100 · ~23 min. Place this order? Say yes or no.",
+      "latency": 152,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 24,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Idli Sambar at ₹184. Which preference should we revisit?",
+      "latency": 155,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 25,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Which dish should I change? Select it in your cart.",
+      "latency": 94,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 26,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Bhel Puri at ₹114. Which preference should we revisit?",
+      "latency": 146,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 27,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Peanut Chikki (Special) · ₹100 · ~23 min. Place this order? Say yes or no.",
+      "latency": 153,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 28,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Mysore Masala Dosa · ₹184 · ~23 min. Place this order? Say yes or no.",
+      "latency": 156,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 29,
+      "ok": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Chicken Kathi Roll at ₹184. Which preference should we revisit?",
+      "latency": 160,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 30,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Idli Sambar (Regular) · ₹184 · ~33 min. Place this order? Say yes or no.",
+      "latency": 162,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 31,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Bhel Puri at ₹92. Which preference should we revisit?",
+      "latency": 153,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 32,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Which dish should I change? Select it in your cart.",
+      "latency": 94,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 33,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Vada Pav at ₹92. Which preference should we revisit?",
+      "latency": 152,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 34,
+      "ok": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing budget + query would allow Mysore Masala Dosa at ₹184. Which preference should we revisit?",
+      "latency": 173,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 35,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Vada Pav (Large) · ₹92 · ~24 min. Place this order? Say yes or no.",
+      "latency": 153,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 36,
+      "ok": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "2 × Chettinad Chicken (Combo) · ₹368 · ~28 min. Place this order? Say yes or no.",
+      "latency": 158,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 37,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "1 × Fruit Custard · ₹100 · ~33 min. Place this order? Say yes or no.",
+      "latency": 145,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 38,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "restrict_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Bhel Puri at ₹114. Which preference should we revisit?",
+      "latency": 143,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 39,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Which dish should I change? Select it in your cart.",
+      "latency": 88,
+      "cost": 0,
+      "model": "local rules"
+    },
+    {
+      "id": 40,
+      "ok": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "reply": "No exact match. Changing query would allow Mysore Masala Dosa at ₹184. Which preference should we revisit?",
+      "latency": 176,
+      "cost": 0,
+      "model": "local rules"
+    }
+  ]
+}
