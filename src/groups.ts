@@ -206,9 +206,16 @@ export function group(uid, action, body) {
       venue: g.venue,
       budget: g.budget,
       proposal: g.proposal?.budget,
-      preview: host ? g.preview : undefined,
+      preview:
+        host &&
+        g.preview?.expires > Date.now() &&
+        g.members.every((m) => approved(m, m.item))
+          ? g.preview
+          : undefined,
       order: g.orders[0]?.order_id,
       members: g.members.map((m, i) => ({
+        itemId: m.item,
+        offerId: offered(m, i),
         item: dish.get(m.item)?.name,
         offer: dish.get(offered(m, i))?.name,
         price: dish.get(offered(m, i))?.price,

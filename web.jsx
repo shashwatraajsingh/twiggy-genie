@@ -214,6 +214,7 @@ function Room({ me, refresh }) {
     return () => clearInterval(t);
   }, [g?.rev, g?.code]);
   const mine = g?.members[g.mine];
+  const second = !!g?.preview && high === g.preview.confirmation_id;
   return (
     <section className="card">
       <span className="eyebrow">Shared table · 2–6 diners</span>
@@ -298,7 +299,7 @@ function Room({ me, refresh }) {
                     <strong>{i === g.mine ? "You" : "Guest " + (i + 1)}</strong>
                     <small>
                       {m.item || "Choosing…"}{" "}
-                      {m.offer !== m.item ? "→ " + m.offer : ""}{" "}
+                      {m.offerId !== m.itemId ? "→ " + m.offer : ""}{" "}
                       {m.locked ? " · locked" : ""}
                     </small>
                   </div>
@@ -310,7 +311,7 @@ function Room({ me, refresh }) {
               ))}
               {!g.proposal && (
                 <form
-                  key={mine.item || "new"}
+                  key={(mine.itemId || "new") + menu.length}
                   onSubmit={(e) => {
                     e.preventDefault();
                     const f = new FormData(e.target);
@@ -322,10 +323,7 @@ function Room({ me, refresh }) {
                 >
                   <label>
                     My dish
-                    <select
-                      name="dish"
-                      defaultValue={menu.find((d) => d.name === mine.item)?.id}
-                    >
+                    <select name="dish" defaultValue={mine.itemId}>
                       {menu.map((d) => (
                         <option key={d.id} value={d.id}>
                           {d.name} · ₹{d.price} · {d.id}
@@ -347,7 +345,7 @@ function Room({ me, refresh }) {
               )}
               {mine.offer && !mine.approved && (
                 <button className="primary" onClick={() => act("approve")}>
-                  Approve {mine.offer} · ₹{mine.price}
+                  Approve {mine.offer} ({mine.offerId}) · ₹{mine.price}
                 </button>
               )}
               {g.proposal && (
@@ -377,15 +375,15 @@ function Room({ me, refresh }) {
                     <button
                       className="primary"
                       onClick={() =>
-                        g.preview.total > 2000 && !high
-                          ? confirm(true)
+                        g.preview.total > 2000 && !second
+                          ? confirm(g.preview.confirmation_id)
                           : act("place", {
                               confirmation_id: g.preview.confirmation_id,
-                              confirm_high_value: high,
+                              confirm_high_value: second,
                             })
                       }
                     >
-                      {high ? "Confirm again" : "Place group order"} · ₹
+                      {second ? "Confirm again" : "Place group order"} · ₹
                       {g.preview.total}
                     </button>
                   )}

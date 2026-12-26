@@ -100,3 +100,35 @@ test("bounded solver agrees with exhaustive cart enumeration", async () => {
     }
   }
 });
+test("expired quote and missing consent allow a fresh group preview", async () => {
+  const uid = identity(
+    (await authenticate("eval", { city: "Hyderabad", diet: "veg" })).token,
+  );
+  let g = group(uid, "create", { restaurant_id: "R004", budget: 900 });
+  const guest = identity(
+    (await authenticate("eval", { city: "Hyderabad", diet: "veg" })).token,
+  );
+  const go = (user, name, data = {}) =>
+    (g = group(user, name, { code: g.code, rev: g.rev, ...data }));
+  go(guest, "join");
+  for (const user of [uid, guest]) {
+    go(user, "select", { dish_id: "D0079" });
+    go(user, "approve");
+  }
+  const old = go(uid, "preview").preview;
+  const now = Date.now;
+  try {
+    Date.now = () => now() + 301000;
+    assert.equal(go(uid, "view").preview, undefined);
+    assert.throws(() =>
+      go(uid, "place", { confirmation_id: old.confirmation_id }),
+    );
+    const fresh = go(uid, "preview").preview;
+    assert.notEqual(fresh.confirmation_id, old.confirmation_id);
+    Date.now = () => now() + 601000;
+    assert.equal(go(uid, "view").preview, undefined);
+    assert.equal(g.members[0].itemId, "D0079");
+  } finally {
+    Date.now = now;
+  }
+});
