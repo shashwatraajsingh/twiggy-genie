@@ -132,7 +132,8 @@ export function group(uid, action, body) {
         }));
         const plan = solve(members, a.budget, valid);
         check(plan, "No feasible repair using permitted choices and locks");
-        g.proposal = { ...plan, budget: a.budget };
+        if (plan.changes === 0) g.budget = a.budget;
+        else g.proposal = { ...plan, budget: a.budget };
         invalidate();
       } else if (action === "reject") {
         check(g.proposal, "No proposal");

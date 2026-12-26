@@ -39,3 +39,64 @@ test("selective reapproval, rejection locks, stale edits and host-only placement
   assert.equal(p.total, 571);
   assert.ok(go(a, "place", { confirmation_id: p.confirmation_id }).order);
 });
+test("zero-change budget revision keeps valid approvals without blocking host checkout", async () => {
+  const user = async () =>
+    identity(
+      (
+        await authenticate("eval", {
+          city: "Hyderabad",
+          diet: "veg",
+          budget: 500,
+        })
+      ).token,
+    );
+  const host = await user(),
+    guest = await user();
+  let g = group(host, "create", { restaurant_id: "R004", budget: 800 });
+  function step(uid, act, fields = {}) {
+    g = group(uid, act, { code: g.code, rev: g.rev, ...fields });
+  }
+  step(guest, "join");
+  for (const uid of [host, guest]) {
+    step(uid, "select", { dish_id: "D0076" });
+    step(uid, "approve");
+  }
+  step(host, "repair", { budget: 700 });
+  assert.equal(g.proposal, undefined);
+  assert.ok(g.members.every((m) => m.approved));
+  step(host, "preview");
+  assert.equal(g.preview.total, 686);
+});
+test("bounded solver agrees with exhaustive cart enumeration", async () => {
+  const { solve } = await import("../src/groups.ts");
+  const { dish } = await import("../src/catalog.ts");
+  for (let n = 2; n <= 6; n++) {
+    const members = Array.from({ length: n }, (_, i) => ({
+      item: "D0076",
+      alternatives: ["D0079", "D0087"],
+      approved: i % 2 === 0,
+      locked: i === 3,
+    }));
+    let all = [[]];
+    for (let m of members)
+      all = all.flatMap((xs) =>
+        (m.locked ? [m.item] : [m.item, ...m.alternatives]).map((y) => [
+          ...xs,
+          y,
+        ]),
+      );
+    const tuples = all.map((xs) => [
+      xs.filter((x, i) => members[i].approved && x !== members[i].item).length,
+      xs.filter((x, i) => x !== members[i].item).length,
+      xs.reduce((s, x) => s + dish.get(x).price, 0),
+    ]);
+    tuples.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+    for (let budget = 200 * n; budget <= 350 * n; budget += 13) {
+      const best = solve(members, budget, () => true);
+      assert.deepEqual(
+        best ? [best.affected, best.changes, best.total] : undefined,
+        tuples.find((x) => x[2] <= budget),
+      );
+    }
+  }
+});
