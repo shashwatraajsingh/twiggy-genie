@@ -1,3 +1,4 @@
+import { capture } from "./replay.ts";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { read, save, diet, allergens } from "./store.ts";
@@ -207,6 +208,7 @@ export async function chat(uid, auth, url, text, emit) {
     )
       return "What cuisine or dish would you like?";
     const result = await call("search_restaurants", q);
+    emit({ snapshot: capture(uid, q, result) });
     if (!result.count) {
       emit({ conflict: result.conflict, repairs: result.repairs });
       return (

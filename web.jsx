@@ -398,6 +398,54 @@ function Room({ me, refresh }) {
     </section>
   );
 }
+function Replay({ snapshot }) {
+  const [budget, edit] = useState(snapshot.budget),
+    [out, show] = useState(null);
+  return (
+    <details>
+      <summary>Replay this search · {snapshot.count} matches</summary>
+      <small>
+        Original ₹{snapshot.budget}. Change only the simulated cap. Your cart
+        and approvals stay unchanged.
+      </small>
+      <form
+        className="row"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          try {
+            show(await api("replay", { key: snapshot.key, budget }));
+          } catch (e) {
+            show({ error: e.message });
+          }
+        }}
+      >
+        <input
+          aria-label="Simulated budget"
+          type="number"
+          min="1"
+          max="100000"
+          value={budget}
+          onChange={(e) => {
+            edit(+e.target.value);
+            show(null);
+          }}
+        />
+        <button>Compare</button>
+      </form>
+      {out && (
+        <p>
+          {out.error ||
+            snapshot.count +
+              " → " +
+              out.count +
+              " choices" +
+              (out.dish ? " · " + out.dish + " · ₹" + out.total : "")}
+        </p>
+      )}
+    </details>
+  );
+}
+
 function App() {
   const [me, set] = useState(),
     [tab, select] = useState(location.hash ? "Table" : "Genie"),
@@ -453,6 +501,7 @@ function App() {
         tail = lines.pop();
         for (const l of lines) {
           const e = JSON.parse(l);
+          if (e.snapshot) msg.snapshot = e.snapshot;
           if (e.tool) msg.tools.push(e.tool);
           msg.reply += e.chunk || e.error || e.warning || "";
           if (e.conflict) msg.conflict = e.conflict;
@@ -569,6 +618,7 @@ function App() {
                     </strong>
                   )}
                   <p>{m.reply || "Checking…"}</p>
+                  {m.snapshot && <Replay snapshot={m.snapshot} />}
                 </article>
               ))}
               <form

@@ -63,7 +63,7 @@ Failures 5, 15, 20, 29, 34 and 36 returned no exact match. The harness penalizes
 
 - M1–M3 implemented locally with bearer sessions, SQLite, catalogue-based ETA and simulated order tracking. The SDK client integration test exercises all eight tools.
 - M4–M5 include streaming chat, visible tool calls, quantity edits, substitutions, exact yes handling and server validation. Model-assisted extraction requires configuration. The local parser has limited language coverage. Chat restrictions only tighten the profile for that account. Use a fresh demo to reset.
-- M6 is the first-turn harness above. Group ordering supports two to six people and one item each, no fees. Tracking uses polling. No voice, weather, preference memory or editable execution replay.
+- M6 is the first-turn harness above. Group ordering supports two to six people and one item each, no fees. Tracking uses polling. Replay any of your last ten chat searches at a different simulated budget. Only the deterministic search is rerun. No voice, weather or preference memory.
 - OpenAI Codex assisted design, coding, fixtures, test execution, debugging and documentation. Axiom was used for planning and catalogue verification. Catalogue data belongs to the organizer. This project uses the supplied static open flags, no real restaurant inventory or cross-contact information.
 
 See [architecture and trade-offs](ARCHITECTURE.md).

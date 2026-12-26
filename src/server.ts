@@ -1,3 +1,4 @@
+import { replay } from "./replay.ts";
 import { chat } from "./agent.ts";
 import { group } from "./groups.ts";
 import Fastify from "fastify";
@@ -107,6 +108,7 @@ export async function createApp() {
       res.raw.end();
     }
   });
+  app.post("/api/replay", async (req) => replay(req.uid, req.body));
   app.get("/api/me", async (req) => {
     let u = read("user:" + req.uid);
     return {
