@@ -1,0 +1,27 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test tests/*.ts",
+    "start": "node src/server.ts",
+    "build": "vite build",
+    "eval": "node eval.ts",
+    "seed": "node seed.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "fastify": "^5.12.10",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6",
+    "zod": "^4.6.7"
+  }
+}

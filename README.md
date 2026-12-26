@@ -1,2 +1,2 @@
-# twiggy-genie
-Food ordering over MCP with constraint explanations and consent-aware group carts.
+# Twiggy Genie
+Node 24. Run npm ci and npm run seed to fetch the official competition catalogue.
