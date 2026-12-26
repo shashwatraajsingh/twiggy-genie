@@ -6,7 +6,9 @@ import { check, restaurants, cities } from "./catalog.ts";
 const derive = promisify(scrypt);
 const db = new DatabaseSync(process.env.DB_PATH || "twiggy.sqlite");
 db.exec(
-  "PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL)",
+  "PRAGMA busy_timeout=5000; PRAGMA journal_mode=" +
+    (process.env.SQLITE_JOURNAL === "DELETE" ? "DELETE" : "WAL") +
+    "; CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL)",
 );
 export const id = () => randomBytes(24).toString("hex");
 export const read = (k: string) =>

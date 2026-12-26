@@ -54,7 +54,7 @@ Run `npm run eval` to regenerate [report.json](report.json). The harness exercis
 | First-turn checks passed | 34/40 (85%) |
 | Detected constraint violations | 0 |
 | Mean tools per case | 3.275 |
-| Mean chat latency including local text streaming | 148.325 ms |
+| Mean chat latency including local text streaming | 156.4 ms |
 | External model cost | USD 0, no provider calls |
 
 Failures 5, 15, 20, 29, 34 and 36 returned no exact match. The harness penalizes missing requested previews even when the catalogue or budget prevents a match. Case 5 never reached high-value checkout, so the second acknowledgement is tested separately. These are development measurements, not a hosted LLM benchmark or an organizer score.
@@ -69,3 +69,9 @@ Failures 5, 15, 20, 29, 34 and 36 returned no exact match. The harness penalizes
 See [architecture and trade-offs](ARCHITECTURE.md).
 
 For a two-browser checkout smoke test, start the service and run `CHROME_PATH=/path/to/chrome node e2e/table.cjs`. Set BASE_URL to the target origin if it is not the local default. This creates two synthetic demo identities and a simulated group order.
+
+### Azure App Service
+
+The prebuilt Twiggy-Genie-Azure.zip contains the Node 24 runtime dependencies, frontend, organizer catalogue and deploy/azure.sh. Upload to Azure Cloud Shell (Bash), review the script and run it from the ZIP folder. It checks for an existing Linux plan with one worker, asks before creating a new Web App, and verifies a chat preview. It does not provision a plan or database. Check available capacity before confirming. Keep the generated site name for future ZIP deployments.
+
+Use a single instance and DB_PATH=/home/twiggy.sqlite with SQLITE_JOURNAL=DELETE on Azure. This avoids relying on SQLite WAL shared memory across a network mount. SQLite on shared storage is intended for this low-traffic demonstration only. Use a managed database before scaling. Set the model variables separately in App Service environment settings, outside version control.
