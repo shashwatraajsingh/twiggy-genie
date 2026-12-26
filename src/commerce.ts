@@ -203,6 +203,7 @@ export function run(uid, name, args) {
         let o = u.orders.find((o) => o.order_id === a.order_id);
         check(o, "Unknown order");
         if (name === "cancel_order") {
+          check(!o.shared, "Group orders cannot be cancelled individually");
           check(
             ["PLACED", "ACCEPTED"].includes(status(o)),
             "Too late to cancel",

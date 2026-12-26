@@ -1,3 +1,4 @@
+import { group } from "./groups.ts";
 import Fastify from "fastify";
 import rate from "@fastify/rate-limit";
 import staticFiles from "@fastify/static";
@@ -29,16 +30,14 @@ export async function createApp() {
   const app = Fastify({ bodyLimit: 32768 });
   await app.register(rate, { max: 600, timeWindow: "1 minute" });
   app.setErrorHandler((e, req, reply) =>
-    reply
-      .code(e.statusCode || 400)
-      .send({
-        error:
-          e instanceof z.ZodError
-            ? "Invalid fields"
-            : e.code?.startsWith("ERR_")
-              ? "Request failed"
-              : e.message.slice(0, 160),
-      }),
+    reply.code(e.statusCode || 400).send({
+      error:
+        e instanceof z.ZodError
+          ? "Invalid fields"
+          : e.code?.startsWith("ERR_")
+            ? "Request failed"
+            : e.message.slice(0, 160),
+    }),
   );
   app.get("/health", async () => ({ ok: true, cities }));
   for (let mode of ["login", "signup", "eval"])
@@ -85,6 +84,9 @@ export async function createApp() {
     if (!Object.hasOwn(schemas, req.params.name)) throw Error("Unknown tool");
     return run(req.uid, req.params.name, req.body);
   });
+  app.post("/api/group/:action", async (req) =>
+    group(req.uid, req.params.action, req.body),
+  );
   app.post("/mcp", async (req, res) => {
     const server = new McpServer({ name: "twiggy-genie", version: "1.0.0" });
     for (const [name, inputSchema] of Object.entries(schemas)) {
