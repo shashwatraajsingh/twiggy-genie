@@ -1,3 +1,4 @@
+import { chat } from "./agent.ts";
 import { group } from "./groups.ts";
 import Fastify from "fastify";
 import rate from "@fastify/rate-limit";
@@ -71,6 +72,40 @@ export async function createApp() {
       req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1] || "",
     );
     if (!req.uid) return res.code(401).send({ error: "Bearer token required" });
+  });
+  const active = new Set();
+  app.post("/api/chat", async (req, res) => {
+    const { text } = z
+      .object({ text: z.string().trim().min(1).max(600) })
+      .parse(req.body);
+    if (active.has(req.uid))
+      return res.code(409).send({ error: "Please wait for the current reply" });
+    active.add(req.uid);
+    res.hijack();
+    res.raw.writeHead(200, {
+      "Content-Type": "application/x-ndjson",
+      "Cache-Control": "no-store",
+      "X-Accel-Buffering": "no",
+    });
+    const emit = (value) => res.raw.write(JSON.stringify(value) + "\n");
+    try {
+      const reply = await chat(
+        req.uid,
+        req.headers.authorization,
+        "http://127.0.0.1:" + app.server.address().port + "/mcp",
+        text,
+        emit,
+      );
+      for (const chunk of reply.match(/\S+\s*/g) || []) {
+        emit({ chunk });
+        await new Promise((r) => setTimeout(r, 8));
+      }
+    } catch (e) {
+      emit({ error: e.message.slice(0, 180) });
+    } finally {
+      active.delete(req.uid);
+      res.raw.end();
+    }
   });
   app.get("/api/me", async (req) => {
     let u = read("user:" + req.uid);
