@@ -25,3 +25,19 @@ test("catalogue references and real minimal conflict", () => {
     6,
   );
 });
+
+test("a dosa order cannot match only a restaurant name", () => {
+  const p = {
+    city: "Bengaluru",
+    diet: "veg",
+    allergens: [],
+    lat: 12.97,
+    lng: 77.59,
+    budget: 500,
+  };
+  const { results } = search(p, { query: "dosa" });
+  assert.ok(results.length);
+  for (const d of results) assert.match(d.name, /dosa/i);
+  const venue = results[0].restaurant;
+  assert.ok(search(p, { query: venue }).results.length);
+});
