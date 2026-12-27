@@ -31,6 +31,8 @@ export function eta(d, p) {
 }
 // This simulated service uses the supplied operational snapshot throughout the demo.
 export function search(p, q = {}) {
+  const query = (q.query || "").trim().toLowerCase();
+  const venueQuery = restaurants.some((r) => r.name.toLowerCase() === query);
   let base = dishes
     .filter((d) => {
       let r = venues.get(d.restaurant_id);
@@ -63,14 +65,13 @@ export function search(p, q = {}) {
     cuisine: (d) =>
       d.cuisine.toLowerCase().includes((q.cuisine || "").toLowerCase()),
     query: (d) =>
-      (q.query || "")
-        .toLowerCase()
-        .split(/\s+/)
-        .every((w) =>
-          (d.name + " " + d.restaurant + " " + d.cuisine)
-            .toLowerCase()
-            .includes(w),
-        ),
+      venueQuery
+        ? d.restaurant.toLowerCase() === query
+        : query
+            .split(/\s+/)
+            .every((word) =>
+              (d.name + " " + d.cuisine).toLowerCase().includes(word),
+            ),
   };
   const keys = Object.keys(tests);
   const matches = (set) => base.filter((d) => set.every((k) => tests[k](d)));
