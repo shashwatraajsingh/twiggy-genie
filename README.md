@@ -15,7 +15,15 @@ npm start
 
 Open http://localhost:3000 and choose **Try demo**. This creates a fresh test account without shared credentials. For sign-in testing select **Sign up** with an unused synthetic email and a password of at least ten characters, then sign out and sign in. The build downloads the original v1 dataset and checks its SHA-256. For offline seeding after dependency installation, run `node seed.ts /path/to/twiggy_genie_v1.zip` and `npx vite build`.
 
-Use environment variables from .env.example. Set both OPENROUTER_API_KEY and OPENROUTER_MODEL on the server to enable optional model-assisted tool argument extraction. This sends chat text to the provider. Without a key, the planner uses local rules and limited English/Hinglish vocabulary. A failed model call emits a warning and falls back. No model can issue checkout directly. Run one instance with a writable persistent DB_PATH. The container expects a node-writable volume under /state. Health endpoint is /health.
+Use environment variables from .env.example. Set both OPENROUTER_API_KEY and OPENROUTER_MODEL on the server to enable optional model-assisted tool argument extraction. This sends chat text to the provider. Without a key, the planner uses local rules and limited English/Hinglish vocabulary. A failed model call emits a warning and falls back. No model can issue checkout directly.
+
+### Troubleshoot model-assisted extraction
+
+- Configure both `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in the server environment (not the browser or frontend). Use the exact model identifier from OpenRouter and a key with access to that model. Restart the service after changing either variable.
+- A successful chat response alone does not establish that OpenRouter was used: the local planner can answer after a provider failure. Check the warning emitted by the service when testing a model change, and check the provider's activity dashboard for a matching request. If the provider rejects the request, verify model availability, key permissions and account limits before retrying.
+- Keep the key out of Git, screenshots, logs and frontend environment variables. On Azure, configure it through App Service environment settings.
+
+Run one instance with a writable persistent DB_PATH. The container expects a node-writable volume under /state. Health endpoint is /health.
 
 ## Test with an external MCP client
 
